@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Content Marketing Portfolio — Gorg Ryan Requiez</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root {
+    --navy: #1a2e45;
+    --navy-mid: #243d5c;
+    --gold: #c9973a;
+    --gold-light: #f0d49a;
+    --off-white: #f8f7f4;
+    --light-grey: #ececea;
+    --mid-grey: #888880;
+    --dark: #1e1e1e;
+    --text: #2d2d2d;
+    --ai-bg: #fff8f0;
+    --edited-bg: #f0f8f0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--off-white);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--navy);
+    padding: 18px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  nav .brand {
+    font-family: 'DM Serif Display', serif;
+    color: white;
+    font-size: 1.1rem;
+    letter-spacing: 0.01em;
+  }
+  nav .brand span { color: var(--gold); }
+  nav ul { list-style: none; display: flex; gap: 28px; }
+  nav ul a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  nav ul a:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    background: var(--navy);
+    color: white;
+    padding: 80px 40px 72px;
+    text-align: center;
+    border-bottom: 3px solid var(--gold);
+  }
+  .hero-eyebrow {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    line-height: 1.18;
+    margin-bottom: 22px;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+  .hero p {
+    color: rgba(255,255,255,0.72);
+    font-size: 1.05rem;
+    max-width: 580px;
+    margin: 0 auto 36px;
+  }
+  .hero-tags {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .hero-tags span {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.85);
+    padding: 6px 16px;
+    border-radius: 100px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+
+  /* SECTION WRAPPER */
+  .section {
+    padding: 72px 40px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .section + .section { padding-top: 0; }
+
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.9rem;
+    color: var(--navy);
+    margin-bottom: 10px;
+    line-height: 1.2;
+  }
+  .section-intro {
+    color: var(--mid-grey);
+    font-size: 0.97rem;
+    max-width: 640px;
+    margin-bottom: 44px;
+  }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: var(--light-grey);
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  /* PORTFOLIO CARDS */
+  .card {
+    background: white;
+    border-radius: 10px;
+    border: 1px solid var(--light-grey);
+    overflow: hidden;
+    margin-bottom: 28px;
+    transition: box-shadow 0.2s;
+  }
+  .card:hover { box-shadow: 0 4px 24px rgba(0,0,0,0.08); }
+
+  .card-header {
+    padding: 24px 28px 18px;
+    border-bottom: 1px solid var(--light-grey);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .card-meta { flex: 1; }
+  .card-tag {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .card-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem;
+    color: var(--navy);
+    line-height: 1.3;
+  }
+  .card-source {
+    font-size: 0.75rem;
+    color: var(--mid-grey);
+    margin-top: 4px;
+  }
+  .card-badge {
+    background: var(--navy);
+    color: white;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 100px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .card-badge.green { background: #2d6a4f; }
+  .card-badge.gold { background: var(--gold); color: var(--navy); }
+
+  .card-body { padding: 24px 28px; }
+  .card-body p {
+    color: var(--text);
+    font-size: 0.95rem;
+    line-height: 1.75;
+    margin-bottom: 14px;
+  }
+  .card-body p:last-child { margin-bottom: 0; }
+
+  .card-note {
+    background: var(--light-grey);
+    border-left: 3px solid var(--gold);
+    padding: 14px 18px;
+    margin: 18px 0 0;
+    border-radius: 0 6px 6px 0;
+    font-size: 0.85rem;
+    color: var(--navy-mid);
+    font-style: italic;
+  }
+
+  /* AI BEFORE/AFTER */
+  .ba-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 8px;
+  }
+  @media (max-width: 680px) { .ba-grid { grid-template-columns: 1fr; } }
+
+  .ba-panel {
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--light-grey);
+  }
+  .ba-panel-header {
+    padding: 12px 18px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ba-panel-header.before {
+    background: var(--ai-bg);
+    color: #8b4a00;
+    border-bottom: 1px solid #f0d0a0;
+  }
+  .ba-panel-header.after {
+    background: var(--edited-bg);
+    color: #1a5c34;
+    border-bottom: 1px solid #b0dcbc;
+  }
+  .ba-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .before .ba-dot { background: #c97a20; }
+  .after .ba-dot { background: #2d8a54; }
+
+  .ba-content {
+    padding: 18px;
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+  .ba-content.before { background: var(--ai-bg); color: #5a3a10; }
+  .ba-content.after { background: var(--edited-bg); color: #1a3a28; }
+  .ba-content p { margin-bottom: 10px; }
+  .ba-content p:last-child { margin-bottom: 0; }
+
+  .editor-note {
+    background: white;
+    border: 1px solid var(--light-grey);
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin-top: 18px;
+    font-size: 0.875rem;
+  }
+  .editor-note-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+  .editor-note p { color: var(--text); line-height: 1.65; }
+  .editor-note ul {
+    margin: 8px 0 0 16px;
+    color: var(--text);
+  }
+  .editor-note ul li { margin-bottom: 4px; font-size: 0.875rem; }
+
+  /* STATS BAR */
+  .stats-bar {
+    background: var(--navy);
+    padding: 40px;
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    flex-wrap: wrap;
+  }
+  .stat { text-align: center; color: white; }
+  .stat-number {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.2rem;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-label {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 0.05em;
+  }
+
+  /* PODCAST SECTION */
+  .podcast-card {
+    background: white;
+    border: 1px solid var(--light-grey);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .podcast-header {
+    background: var(--navy);
+    padding: 20px 28px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .podcast-icon {
+    width: 44px; height: 44px;
+    background: var(--gold);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+  }
+  .podcast-header-text h3 {
+    font-family: 'DM Serif Display', serif;
+    color: white;
+    font-size: 1.1rem;
+    margin-bottom: 2px;
+  }
+  .podcast-header-text p {
+    color: rgba(255,255,255,0.55);
+    font-size: 0.78rem;
+  }
+  .podcast-body { padding: 24px 28px; }
+  .show-notes-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mid-grey);
+    margin-bottom: 14px;
+  }
+  .show-notes-body {
+    font-size: 0.93rem;
+    color: var(--text);
+    line-height: 1.75;
+  }
+  .show-notes-body h4 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.05rem;
+    color: var(--navy);
+    margin: 18px 0 8px;
+  }
+  .show-notes-body p { margin-bottom: 12px; }
+  .show-notes-body ul {
+    margin: 8px 0 14px 18px;
+  }
+  .show-notes-body ul li { margin-bottom: 5px; }
+  .timestamp {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  .repurpose-strip {
+    background: var(--light-grey);
+    border-top: 1px solid #ddd;
+    padding: 18px 28px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .repurpose-strip-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mid-grey);
+    white-space: nowrap;
+  }
+  .repurpose-post {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 0.85rem;
+    color: var(--text);
+    line-height: 1.6;
+    flex: 1;
+  }
+
+  /* CASE STUDY */
+  .case-study-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 0;
+    background: white;
+    border: 1px solid var(--light-grey);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  @media (max-width: 620px) { .case-study-grid { grid-template-columns: 1fr; } }
+  .case-study-sidebar {
+    background: var(--navy);
+    padding: 28px 22px;
+    color: white;
+  }
+  .cs-eyebrow {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .cs-stat {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.6rem;
+    color: var(--gold-light);
+    line-height: 1;
+    margin: 18px 0 4px;
+  }
+  .cs-stat-label {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 20px;
+  }
+  .cs-divider {
+    height: 1px;
+    background: rgba(255,255,255,0.15);
+    margin: 16px 0;
+  }
+  .cs-detail {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.55;
+  }
+  .case-study-body { padding: 28px; }
+  .case-study-body h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.15rem;
+    color: var(--navy);
+    margin-bottom: 14px;
+    line-height: 1.3;
+  }
+  .case-study-body p {
+    font-size: 0.93rem;
+    color: var(--text);
+    line-height: 1.75;
+    margin-bottom: 12px;
+  }
+  .case-study-body p:last-child { margin-bottom: 0; }
+  .case-study-body strong { color: var(--navy); }
+
+  /* WRITING SAMPLES */
+  .writing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 18px;
+  }
+  .writing-card {
+    background: white;
+    border: 1px solid var(--light-grey);
+    border-radius: 10px;
+    padding: 22px;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .writing-card:hover {
+    box-shadow: 0 6px 24px rgba(0,0,0,0.09);
+    transform: translateY(-2px);
+  }
+  .writing-card-tag {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .writing-card h4 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.02rem;
+    color: var(--navy);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+  .writing-card p {
+    font-size: 0.82rem;
+    color: var(--mid-grey);
+    line-height: 1.6;
+    margin-bottom: 14px;
+  }
+  .writing-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+    color: var(--mid-grey);
+    border-top: 1px solid var(--light-grey);
+    padding-top: 12px;
+    margin-top: 4px;
+  }
+  .writing-card-footer a {
+    color: var(--navy);
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 0.75rem;
+  }
+  .writing-card-footer a:hover { color: var(--gold); }
+
+  /* CTA FOOTER */
+  .cta-block {
+    background: var(--navy);
+    color: white;
+    text-align: center;
+    padding: 64px 40px;
+  }
+  .cta-block h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    margin-bottom: 14px;
+  }
+  .cta-block h2 em { color: var(--gold-light); font-style: italic; }
+  .cta-block p {
+    color: rgba(255,255,255,0.65);
+    font-size: 0.97rem;
+    margin-bottom: 28px;
+  }
+  .cta-btn {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 14px 32px;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  .cta-btn:hover { opacity: 0.88; }
+
+  footer {
+    background: var(--dark);
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    padding: 22px;
+    font-size: 0.78rem;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="brand">Ryan <span>Requiez</span></div>
+  <ul>
+    <li><a href="#podcast">Podcast</a></li>
+    <li><a href="#ai-editing">AI Editing</a></li>
+    <li><a href="#case-study">Case Study</a></li>
+    <li><a href="#writing">Writing</a></li>
+    <li><a href="mailto:business.gorgryan@gmail.com">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">Content Marketing Portfolio</div>
+  <h1>Content that <em>moves</em> — from raw material to published asset</h1>
+  <p>7 years turning executive meetings, client data, and podcast recordings into consistent, on-brand content engines for founders and business owners.</p>
+  <div class="hero-tags">
+    <span>Podcast Production</span>
+    <span>AI Content Refinement</span>
+    <span>Newsletter Writing</span>
+    <span>Case Study & Social Proof</span>
+    <span>Multi-niche Web Content</span>
+    <span>Content Calendar Management</span>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat">
+    <div class="stat-number">80%</div>
+    <div class="stat-label">More repurposed content output<br>at Tolley Community Management</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number">95%</div>
+    <div class="stat-label">Email & SMS open rates<br>at PBS Australia</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number">40%</div>
+    <div class="stat-label">Reduction in content production workload<br>via repurposing workflows</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number">7+</div>
+    <div class="stat-label">Years writing across<br>journalism, web, and marketing</div>
+  </div>
+</div>
+
+<!-- PODCAST SECTION -->
+<div id="podcast" class="section">
+  <div class="section-label">Section 01 — Podcast & Content Repurposing</div>
+  <h2 class="section-title">From Recording to Multi-Channel Asset</h2>
+  <p class="section-intro">At Tolley Community Management, I managed full podcast production end-to-end — setup, editing, show notes, and distribution. Here's a sample of how a single recorded session became a complete content asset.</p>
+
+  <div class="podcast-card">
+    <div class="podcast-header">
+      <div class="podcast-icon">🎙️</div>
+      <div class="podcast-header-text">
+        <h3>TCM Community Insights Podcast</h3>
+        <p>Tolley Community Management | Sample Episode: Board Member Onboarding Best Practices</p>
+      </div>
+    </div>
+    <div class="podcast-body">
+      <div class="show-notes-label">Show Notes — As Produced</div>
+      <div class="show-notes-body">
+        <h4>What Does a New Board Member Actually Need to Know?</h4>
+        <p>In this episode, our team sits down with experienced HOA community managers to talk through the most common gaps in board member onboarding — and what communities can do differently from day one to set their boards up for long-term success.</p>
+        <h4>What You'll Learn</h4>
+        <ul>
+          <li>The three things most new board members get wrong in their first 90 days</li>
+          <li>How to use your governing documents as a practical operating tool, not just a reference binder</li>
+          <li>Why vendor relationships start with the board, not the management company</li>
+          <li>A simple framework for running your first board meeting with confidence</li>
+        </ul>
+        <h4>Timestamps</h4>
+        <p><span class="timestamp">[00:00]</span> — Introduction & episode overview</p>
+        <p><span class="timestamp">[03:22]</span> — The most common onboarding gaps in HOA boards</p>
+        <p><span class="timestamp">[11:45]</span> — Reading and using your governing documents</p>
+        <p><span class="timestamp">[19:10]</span> — Vendor communication and relationship management</p>
+        <p><span class="timestamp">[27:33]</span> — Running your first board meeting</p>
+        <p><span class="timestamp">[34:50]</span> — Q&A and closing thoughts</p>
+        <h4>Resources Mentioned</h4>
+        <ul>
+          <li>TCM Board Member Training Program — <em>bit.ly/tcm-board-training</em></li>
+          <li>Digital Board Member Toolkit — quick-access resource library</li>
+          <li>Upcoming Lunch & Learn: Reserve your seat at <em>tolleycm.com/events</em></li>
+        </ul>
+        <p style="margin-top:16px; color: #888; font-size:0.85rem;"><em>Subscribe on YouTube, Spotify, and Apple Podcasts. New episodes every other week.</em></p>
+      </div>
+    </div>
+    <div class="repurpose-strip">
+      <div class="repurpose-label">↳ Repurposed to LinkedIn</div>
+      <div class="repurpose-post">
+        <strong>Most new HOA board members walk in with good intentions and no operating framework.</strong><br><br>
+        In our latest episode, we talked about the three things that derail boards in their first 90 days — and how to avoid them.<br><br>
+        Spoiler: it starts with knowing how to actually <em>use</em> your governing documents, not just knowing where they are.<br><br>
+        🎙️ New episode is live. Link in bio.<br>
+        <span style="color:#888; font-size:0.8rem;">#HOA #CommunityManagement #BoardTraining #TCMInsights</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-note" style="margin-top:0;">
+    <strong>Production note:</strong> At Tolley, I handled full production — recording logistics, editing, timestamped show notes, platform distribution, and short-form repurposing for social. This workflow increased our repurposed content output by 80%.
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- AI EDITING -->
+<div id="ai-editing" class="section">
+  <div class="section-label">Section 02 — AI Content Refinement</div>
+  <h2 class="section-title">Before & After: Editing AI Output for Brand Voice</h2>
+  <p class="section-intro">AI drafts are fast. They're also often flat, generic, and forgettable. Here's how I edit AI-generated content to give it specificity, personality, and a reason to be read.</p>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-meta">
+        <div class="card-tag">AI Refinement Sample</div>
+        <div class="card-title">Topic: How Small Businesses Can Use Content Marketing to Build Trust</div>
+        <div class="card-source">Context: LinkedIn article for a digital marketing consultancy</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="ba-grid">
+        <div class="ba-panel">
+          <div class="ba-panel-header before">
+            <div class="ba-dot"></div>
+            AI-Generated Draft
+          </div>
+          <div class="ba-content before">
+            <p>Content marketing is a great way for small businesses to build trust with their audience. By creating valuable content, businesses can attract more customers and grow their brand.</p>
+            <p>There are many types of content that businesses can create, such as blog posts, videos, and social media posts. It is important to be consistent and post regularly.</p>
+            <p>Small businesses should focus on creating content that is relevant to their target audience. This will help them build relationships and generate leads over time.</p>
+            <p>In conclusion, content marketing is an effective strategy for small businesses that want to grow and succeed in today's competitive market.</p>
+          </div>
+        </div>
+        <div class="ba-panel">
+          <div class="ba-panel-header after">
+            <div class="ba-dot"></div>
+            Edited Version
+          </div>
+          <div class="ba-content after">
+            <p>Most small businesses don't lose customers because of their product. They lose them because no one outside their existing network has any reason to trust them yet.</p>
+            <p>Content marketing fixes that — but not the "post three times a week and hope" version. The businesses that actually build trust do one specific thing differently: they publish content that answers the exact questions their customers are already Googling at 10pm, before they've decided who to hire.</p>
+            <p>A local landscaper who writes "How to spot irrigation problems before they cost you $3,000" doesn't just rank on Google. They arrive at the sales conversation already trusted. The customer came to them.</p>
+            <p>You don't need more content. You need content that does a job. And the job is always the same: answer the question, remove the doubt, earn the call.</p>
+          </div>
+        </div>
+      </div>
+      <div class="editor-note">
+        <div class="editor-note-label">Editor's Notes — What Changed & Why</div>
+        <p>The AI draft was structurally correct but said nothing a reader would remember. My edits addressed four specific problems:</p>
+        <ul>
+          <li><strong>Opened with the real problem</strong> — "trust" is abstract; "no one outside your network has a reason to trust you" is concrete and felt</li>
+          <li><strong>Replaced generic advice with a specific mechanism</strong> — "post consistently" became "answer questions customers are searching at 10pm"</li>
+          <li><strong>Added a real-world example</strong> — the landscaper scenario makes the concept tangible without needing stats</li>
+          <li><strong>Cut the conclusion entirely</strong> — the original ended by restating the premise; the edited version ends with a memorable single-sentence takeaway</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- CASE STUDY -->
+<div id="case-study" class="section">
+  <div class="section-label">Section 03 — Case Study & Social Proof Writing</div>
+  <h2 class="section-title">Turning Client Results into Marketing Assets</h2>
+  <p class="section-intro">The best social proof starts with a real number and ends with a decision made easier. Here's how I structure client wins into content that earns attention.</p>
+
+  <div class="case-study-grid">
+    <div class="case-study-sidebar">
+      <div class="cs-eyebrow">Campaign Result</div>
+      <div class="cs-stat">95%</div>
+      <div class="cs-stat-label">Email & SMS open rate</div>
+      <div class="cs-divider"></div>
+      <div class="cs-stat" style="font-size:1.8rem;">72hrs → 24hrs</div>
+      <div class="cs-stat-label">Lead response time reduction</div>
+      <div class="cs-divider"></div>
+      <div class="cs-detail">
+        Client: Plumbing & Bathroom Specialists, Brisbane AU<br><br>
+        Role: Built and managed the full content and lead nurture system
+      </div>
+    </div>
+    <div class="case-study-body">
+      <h3>How a Plumbing Business Cut Response Times by 66% and Achieved 95% Email Open Rates</h3>
+      <p>When PBS came to us, their biggest operational pain point wasn't lead volume — it was lead loss. Enquiries were coming in but sitting unactioned for 72+ hours. By the time the team followed up, the customer had already called someone else.</p>
+      <p>The fix wasn't more marketing. It was a tighter system. We built a <strong>zero-missed-lead workflow</strong> across their CRM, inbox, and communication channels — every enquiry captured, logged, and followed up within 24 hours, automatically.</p>
+      <p>Alongside this, we rebuilt their email and SMS communication sequences. Instead of generic follow-ups, we wrote messages timed to customer behaviour: post-quote, post-booking, post-job. The content felt personal because it was written for a specific moment in the customer's journey.</p>
+      <p>The result: <strong>95% open rates</strong> on automated campaigns and a measurable drop in lost leads during the follow-up window — without adding headcount.</p>
+      <div class="card-note" style="margin-top:16px;">
+        <strong>Content role:</strong> I wrote all email and SMS copy, structured the follow-up sequences, and developed the messaging framework aligned to each stage of the customer journey.
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- WRITING SAMPLES -->
+<div id="writing" class="section">
+  <div class="section-label">Section 04 — Published Writing Samples</div>
+  <h2 class="section-title">Writing Across Niches & Formats</h2>
+  <p class="section-intro">7 years of paid writing work across journalism, health & wellness, science, travel, and business. Sample pieces below — full portfolio available on request.</p>
+
+  <div class="writing-grid">
+    <div class="writing-card">
+      <div class="writing-card-tag">Journalism</div>
+      <h4>AFP captures high-ranking CPP-NPA member in Samar</h4>
+      <p>Breaking news report sourced from military spokesperson and intelligence briefings. Published in a local Philippine newspaper.</p>
+      <div class="writing-card-footer">
+        <span>News Writing · 2022</span>
+        <span>Published ✓</span>
+      </div>
+    </div>
+    <div class="writing-card">
+      <div class="writing-card-tag">Health & Wellness</div>
+      <h4>Superfoods for Every Superwoman in the World</h4>
+      <p>Women's health feature covering key vitamins and nutrients, written for a lifestyle audience. Published on ProudPinay.ph.</p>
+      <div class="writing-card-footer">
+        <span>Web Content · 2020</span>
+        <a href="https://proudpinay.ph/superfoods-for-every-superwoman-in-the-world/" target="_blank">View →</a>
+      </div>
+    </div>
+    <div class="writing-card">
+      <div class="writing-card-tag">Science Writing</div>
+      <h4>What is Quantum Physics?</h4>
+      <p>Long-form explainer making complex physics accessible to a general audience. Covers wave-particle duality, superposition, and the multiverse theory.</p>
+      <div class="writing-card-footer">
+        <span>Web Content · Client Work</span>
+        <a href="https://astronimus.com/what-is-quantum-physics/" target="_blank">View →</a>
+      </div>
+    </div>
+    <div class="writing-card">
+      <div class="writing-card-tag">Science Writing</div>
+      <h4>What Really is Dark Matter?</h4>
+      <p>Deep-dive explainer on one of cosmology's biggest unsolved questions, written for a non-specialist audience.</p>
+      <div class="writing-card-footer">
+        <span>Web Content · Client Work</span>
+        <a href="https://astronimus.com/what-really-is-dark-matter/" target="_blank">View →</a>
+      </div>
+    </div>
+    <div class="writing-card">
+      <div class="writing-card-tag">Travel & Geography</div>
+      <h4>10 Interesting Facts About Laotian Geography</h4>
+      <p>SEO-optimized travel content covering geography, culture, and history of Laos for a travel information platform.</p>
+      <div class="writing-card-footer">
+        <span>SEO Content · Client Work</span>
+        <a href="https://hannaone.com/laos/10-interesting-facts-about-laotian-geography.html" target="_blank">View →</a>
+      </div>
+    </div>
+    <div class="writing-card">
+      <div class="writing-card-tag">News · COVID-19</div>
+      <h4>PH confirms first case of nCoV; DOH urges public to stay vigilant</h4>
+      <p>Breaking news coverage of the Philippines' first COVID-19 case. Published on Pinoy Daily Digest.</p>
+      <div class="writing-card-footer">
+        <span>News Writing · 2020</span>
+        <a href="https://www.pinoydailydigest.com/ncov-in-the-philippines/" target="_blank">View →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-block">
+  <h2>Ready to build your <em>content engine?</em></h2>
+  <p>I'm available for part-time and full-time remote roles. Let's talk.</p>
+  <a href="mailto:business.gorgryan@gmail.com" class="cta-btn">Get in Touch</a>
+</div>
+
+<footer>
+  © 2026 Gorg Ryan Requiez · Content Marketing Portfolio · business.gorgryan@gmail.com
+</footer>
+
+</body>
+</html>
